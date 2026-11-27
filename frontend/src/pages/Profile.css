@@ -410,3 +410,48 @@
   /* portada sube revelándose */
   transform: translateY(-300px);
 }
+
+/* ─── Álbumes traídos desde la API de Django ─── */
+.api-albums {
+  position: absolute;
+  top: 45%;
+  right: 5%;
+  z-index: 6;
+  width: 40%;
+  max-width: 380px;
+  max-height: 28vh;
+  overflow-y: auto;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.api-albums .favorite-artist-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.album-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.album-list-item {
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+
+.album-list-score {
+  opacity: 0.7;
+}
+
+.album-list-msg {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import VinylShelf, { type VinylData } from '../components/VinylShelf'
+import AlbumList from '../components/AlbumList'
 import './Profile.css'
 
 import { profileData as dataCris } from './Cris5604/data'
@@ -19,6 +20,13 @@ const profileDataMap: Record<string, ProfileData> = {
   'Cris5604': dataCris,
   'just_seb03': dataSeb,
   'MCantuarias': dataMC,
+}
+
+// Qué app Django corresponde a cada perfil
+const endpointMap: Record<string, string> = {
+  'Cris5604': 'msc_cristian',
+  'just_seb03': 'msc_seb',
+  'MCantuarias': 'msc_masi',
 }
 
 export default function Profile() {
@@ -139,6 +147,14 @@ export default function Profile() {
           </button>
         </div>
       </div>
+
+      {/* Álbumes reales desde la API de Django */}
+      {usuario && endpointMap[usuario] && (
+        <div className="api-albums dimmable">
+          <h4 className="favorite-artist-title">Mis álbumes (API)</h4>
+          <AlbumList endpoint={endpointMap[usuario]} />
+        </div>
+      )}
 
       {/* Estante de vinilos */}
       <div style={{ pointerEvents: enableHover ? 'auto' : 'none' }}>

@@ -5,4 +5,8 @@ sqlparse==0.6.0
 tzdata==2026.5
 pymysql==1.2.3
 cryptography==50.0.2
+<<<<<<< Updated upstream
 # Commit de prueba de conectividad
+=======
+django-cors-headers==4.9.0
+>>>>>>> Stashed changes

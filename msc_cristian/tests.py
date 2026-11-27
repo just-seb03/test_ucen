@@ -11,7 +11,7 @@ class AlbumesAPITestCase(TestCase):
         response = self.client.get('/msc_cristian/', HTTP_ACCEPT='application/json')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertTrue(len(response.data) >= 3)
-        self.assertEqual(response.data[0]['Banda'], 'Oasis')
+        self.assertEqual(response.data[0]['artista'], 'Oasis')
 
     def test_lista_albumes_get_html_interfaz_navegable(self):
         # La interfaz navegable de DRF se renderiza cuando el cliente pide text/html
@@ -23,14 +23,14 @@ class AlbumesAPITestCase(TestCase):
     def test_crear_album_post(self):
         nuevo_album = {
             "album": "Random Access Memories",
-            "Banda": "Daft Punk",
+            "artista": "Daft Punk",
             "fecha_lanzamiento": "2013-05-17",
             "puntuacion": 5
         }
         response = self.client.post('/msc_cristian/crear/', nuevo_album, format='json')
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertIn('id', response.data)
-        self.assertEqual(response.data['Banda'], 'Daft Punk')
+        self.assertEqual(response.data['artista'], 'Daft Punk')
 
     def test_crear_album_get_interfaz_navegable(self):
         response = self.client.get('/msc_cristian/crear/', HTTP_ACCEPT='text/html')

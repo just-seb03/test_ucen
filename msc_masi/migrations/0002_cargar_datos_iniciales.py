@@ -4,21 +4,18 @@ def cargar_datos_iniciales(apps, schema_editor):
     Album = apps.get_model("msc_masi", "Album")
     albumes = [
         {
-            "id": 1,
             "album": "BE NOT AFRAID",
             "artista": "Polyphia",
             "fecha_lanzamiento": '2024-10-23',
             "puntuacion": "4.9",
         },
         {
-            "id": 2,
             "album": "Collide With The Sky",
             "artista": "Pierce The Veil",
             "fecha_lanzamiento": '2012-07-17',
             "puntuacion": "4.8",
         },
         {
-            "id": 3,
             "album": "Absolution",
             "artista": "Muse",
             "fecha_lanzamiento": '2003-09-15',
@@ -28,15 +25,14 @@ def cargar_datos_iniciales(apps, schema_editor):
 
     manager = Album.objects.using(schema_editor.connection.alias)
     for datos in albumes:
-        manager.get_or_create(
-            id=datos["id"],
-            defaults={
-                "album": datos["album"],
-                "artista": datos["artista"],
-                "fecha_lanzamiento": datos["fecha_lanzamiento"],
-                "puntuacion": datos["puntuacion"],
-            },
-        )
+        manager.get_or_create(album=datos["album"], defaults=datos)
+
+
+def revertir_datos_iniciales(apps, schema_editor):
+    Album = apps.get_model("msc_masi", "Album")
+    Album.objects.using(schema_editor.connection.alias).filter(
+        album__in=["BE NOT AFRAID", "Collide With The Sky", "Absolution"]
+    ).delete()
 
 class Migration(migrations.Migration):
 
@@ -45,5 +41,5 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RunPython(cargar_datos_iniciales),
+        migrations.RunPython(cargar_datos_iniciales, revertir_datos_iniciales),
     ]

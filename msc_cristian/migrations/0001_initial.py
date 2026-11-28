@@ -8,21 +8,18 @@ def cargar_albumes(apps, schema_editor):
     manager = Album.objects.using(schema_editor.connection.alias)
     albumes = [
         {
-            "id": 1,
             "album": "(What’s the Story) Morning Glory?",
             "Banda": "Oasis",
             "fecha_lanzamiento": datetime.date(1995, 10, 2),
             "puntuacion": "4.6",
         },
         {
-            "id": 2,
             "album": "The New Abnormal",
             "Banda": "The Strokes",
             "fecha_lanzamiento": datetime.date(2020, 3, 10),
             "puntuacion": "5.0",
         },
         {
-            "id": 3,
             "album": "Currents",
             "Banda": "Tame Impala",
             "fecha_lanzamiento": datetime.date(2015, 7, 17),
@@ -31,17 +28,18 @@ def cargar_albumes(apps, schema_editor):
     ]
 
     for datos in albumes:
-        manager.update_or_create(
-            id=datos["id"],
-            defaults={
-                "album": datos["album"],
-                "Banda": datos["Banda"],
-                "fecha_lanzamiento": datos["fecha_lanzamiento"],
-                "puntuacion": datos["puntuacion"],
-            },
-        )
+        manager.get_or_create(album=datos["album"], defaults=datos)
 
-    manager.exclude(id__in=[1, 2, 3]).delete()
+
+def revertir_albumes(apps, schema_editor):
+    Album = apps.get_model("msc_cristian", "Album")
+    Album.objects.using(schema_editor.connection.alias).filter(
+        album__in=[
+            "(What’s the Story) Morning Glory?",
+            "The New Abnormal",
+            "Currents",
+        ]
+    ).delete()
 
 
 class Migration(migrations.Migration):
@@ -68,5 +66,5 @@ class Migration(migrations.Migration):
                 ("puntuacion", models.DecimalField(decimal_places=1, max_digits=3)),
             ],
         ),
-        migrations.RunPython(cargar_albumes, migrations.RunPython.noop),
+        migrations.RunPython(cargar_albumes, revertir_albumes),
     ]

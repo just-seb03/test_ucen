@@ -1,0 +1,46 @@
+# Blueprint de Render: crea la base de datos, el backend (Django) y el frontend (React).
+# En Render: New -> Blueprint -> conectar este repo (rama main).
+databases:
+  - name: test-ucen-db
+    plan: free
+    databaseName: test_ucen_db
+
+services:
+  # Backend Django + DRF
+  - type: web
+    name: test-ucen-backend
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
+    startCommand: gunicorn test_ucen.wsgi
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DATABASE_URL
+        fromDatabase:
+          name: test-ucen-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false   # se pide al crear: http://localhost:5173,https://<frontend>.onrender.com
+
+  # Frontend React (Vite) como sitio estático
+  - type: web
+    name: test-ucen-frontend
+    runtime: static
+    branch: main
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false   # se pide al crear: https://<backend>.onrender.com/
+    routes:
+      # BrowserRouter: /perfil/MCantuarias no da 404 al refrescar
+      - type: rewrite
+        source: /*
+        destination: /index.html

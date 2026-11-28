@@ -51,3 +51,9 @@ media/
 .DS_Store
 Thumbs.db
 
+
+# Django collectstatic
+staticfiles/
+
+# Node (el frontend vive en frontend/)
+node_modules/
